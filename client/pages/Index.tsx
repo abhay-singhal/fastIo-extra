@@ -135,7 +135,7 @@ export default function Index() {
             "Airflow",
             "Kafka",
             "Spark",
-            "dbt",
+            "DataBase",
             "Snowflake",
             "Kubernetes",
             "MLOps",
@@ -201,6 +201,11 @@ export default function Index() {
               title: "Cloud & DevOps",
               desc: "CI/CD, observability, autoscaling and cost‑aware architectures.",
             },
+            {
+            icon: <Globe2 className="h-6 w-6" />,
+  title: "EdTech & AI Training",
+  desc: "Seminars, workshops and team upskilling in AI, LLMs and modern engineering, taught by practitioners.",
+},
           ].map((s, i) => (
             <Reveal key={s.title} delay={i * 0.05}>
               <div className="group rounded-xl border bg-card/90 p-6 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand/20">
