@@ -7,7 +7,14 @@ import { createServer } from "./server";
 export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
-    port: 8080,
+    // Platform preview contract: the edge serves the app from PORT (3000)
+    port: Number(process.env.PORT) || 8080,
+    strictPort: true,
+    // Allow preview/proxy hostnames (dev server only)
+    allowedHosts: true,
+    watch: {
+      ignored: ["**/.pnpm-store/**"],
+    },
     fs: {
       allow: ["./client", "./shared", "."],
       deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "server/**"],

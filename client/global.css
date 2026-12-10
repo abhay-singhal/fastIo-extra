@@ -1,5 +1,5 @@
 /** @import must precede all other statements */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -7,95 +7,51 @@
 
 @layer base {
   /**
-   * Tailwind CSS theme
-   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * FastIO "Cyber Studio" identity — void-black canvases with
+   * cyber-cyan / electric-indigo accents that echo the FastIO logo gradient.
    */
   :root {
-    /* Darker base theme */
-    --background: 230 15% 8%;
-    --foreground: 210 40% 96%;
-
-    --card: 230 15% 10%;
-    --card-foreground: 210 40% 96%;
-
-    --popover: 230 15% 10%;
-    --popover-foreground: 210 40% 96%;
-
-    /* Novaforge brand */
-    --brand: 262 83% 58%; /* violet */
-    --brand-2: 200 100% 50%; /* cyan */
-
-    --primary: 262 83% 58%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 220 15% 18%;
-    --secondary-foreground: 210 40% 96%;
-
-    --muted: 220 15% 18%;
-    --muted-foreground: 215 20% 70%;
-
-    --accent: 200 100% 50%;
-    --accent-foreground: 210 40% 96%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 220 14% 22%;
-    --input: 220 14% 22%;
-    --ring: 262 83% 58%;
-
-    --radius: 0.8rem;
-
-    --sidebar-background: 230 15% 10%;
-    --sidebar-foreground: 210 40% 96%;
-    --sidebar-primary: 262 83% 58%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 15% 18%;
-    --sidebar-accent-foreground: 210 40% 96%;
-    --sidebar-border: 220 14% 22%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 230 15% 6%;
+    --background: 222 40% 4%; /* #07090E void black */
     --foreground: 210 40% 98%;
 
-    --card: 230 15% 8%;
+    --card: 222 30% 8%; /* #0D111A obsidian */
     --card-foreground: 210 40% 98%;
 
-    --popover: 230 15% 8%;
+    --popover: 222 30% 8%;
     --popover-foreground: 210 40% 98%;
 
-    --brand: 262 83% 62%;
-    --brand-2: 200 100% 55%;
+    --brand: 185 100% 50%; /* cyber cyan #00F0FF */
+    --brand-2: 239 84% 66%; /* electric indigo #6366F1 */
 
-    --primary: 262 83% 62%;
+    --primary: 239 84% 66%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 15% 14%;
+    --secondary: 222 25% 14%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 220 15% 14%;
-    --muted-foreground: 215 20% 70%;
+    --muted: 222 25% 12%;
+    --muted-foreground: 215 20% 65%; /* #94A3B8 */
 
-    --accent: 200 100% 55%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 185 100% 50%;
+    --accent-foreground: 222 40% 4%;
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 14% 20%;
-    --input: 220 14% 20%;
-    --ring: 262 83% 62%;
+    --border: 220 20% 16%;
+    --input: 220 20% 16%;
+    --ring: 185 100% 50%;
 
-    --sidebar-background: 230 15% 8%;
+    --radius: 0.9rem;
+
+    --sidebar-background: 222 30% 8%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 262 83% 62%;
+    --sidebar-primary: 185 100% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 15% 14%;
+    --sidebar-accent: 222 25% 14%;
     --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 220 14% 20%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-border: 220 20% 16%;
+    --sidebar-ring: 185 100% 50%;
   }
 }
 
@@ -109,8 +65,68 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background font-body text-foreground antialiased;
     background-image: theme("backgroundImage.hero-gradient");
     background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-brand/30 text-foreground;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-muted-foreground/25;
+  }
+}
+
+@layer utilities {
+  /* Frosted glass surfaces (z-depth layer 3) */
+  .glass {
+    @apply border border-white/10 bg-card/60 backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply border border-white/10 bg-card/80 backdrop-blur-2xl;
+  }
+
+  /* Technical mono overlines */
+  .overline-tech {
+    @apply font-mono text-xs font-semibold uppercase tracking-[0.25em] text-brand;
+  }
+
+  /* 3D translateZ depth helpers for use inside TiltCard */
+  .depth-1 {
+    transform: translateZ(28px);
+  }
+  .depth-2 {
+    transform: translateZ(16px);
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

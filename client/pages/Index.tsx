@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Cloud,
@@ -13,95 +12,127 @@ import {
   Rocket,
   Wallet,
 } from "lucide-react";
-import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Reveal";
 import { Marquee } from "@/components/site/Marquee";
 import { HeroGraphics } from "@/components/site/HeroGraphics";
 import { HeroThree } from "@/components/site/HeroThree";
 import { CircuitBG } from "@/components/site/Circuit";
 import { TechGrid } from "@/components/site/TechGrid";
+import { TiltCard } from "@/components/site/TiltCard";
+import { Orbs } from "@/components/site/Orbs";
+import { ContactSection } from "@/components/site/ContactSection";
+import { caseStudies, services } from "@/data/content";
+
+const heroStats = [
+  { k: "+50", v: "Products shipped" },
+  { k: "24/7", v: "Support & ops" },
+  { k: "6 mos", v: "Avg time-to-market" },
+  { k: "99.9%", v: "Uptime targets" },
+];
+
+const processSteps = [
+  {
+    title: "Discover",
+    desc: "Business goals, constraints, and success metrics.",
+    icon: LineChart,
+  },
+  {
+    title: "Design",
+    desc: "UX, UI, architecture and delivery plan.",
+    icon: Cog,
+  },
+  {
+    title: "Build",
+    desc: "Agile development with quality at every step.",
+    icon: Rocket,
+  },
+  {
+    title: "Launch",
+    desc: "CI/CD, reliability, observability and scale.",
+    icon: Globe2,
+  },
+  {
+    title: "Evolve",
+    desc: "Roadmap execution and continuous improvement.",
+    icon: ArrowRight,
+  },
+];
 
 export default function Index() {
-  const [submitting, setSubmitting] = useState(false);
-
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries());
-
-    try {
-      setSubmitting(true);
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error("Failed to send");
-      toast.success("Thanks! We'll get back within 24 hours.");
-      form.reset();
-    } catch (err) {
-      toast.error("Something went wrong. Please email us instead.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   return (
     <div>
-      {/* HERO */}
+      {/* ============ HERO — layered 3D ============ */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,hsl(var(--foreground)/0.06)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--foreground)/0.06)_1px,transparent_1px)] bg-[size:40px_40px] opacity-30" />
-        <div className="absolute inset-0">
-          {/** decorative */}
-          <span className="absolute inset-0 animate-spin-slow" />
-        </div>
+        <div className="absolute inset-0 -z-20 bg-[linear-gradient(to_right,hsl(var(--foreground)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--foreground)/0.05)_1px,transparent_1px)] bg-[size:40px_40px] opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
+        <Orbs className="-z-10" />
         <HeroGraphics />
         <CircuitBG />
         <TechGrid />
         <HeroThree />
-        <div className="container pt-20 pb-24 md:pt-28 md:pb-32">
+
+        <div className="container pt-20 pb-24 md:pt-32 md:pb-36">
           <div className="max-w-3xl">
-            <Reveal className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs text-muted-foreground bg-background/60 backdrop-blur">
-              <span className="inline-flex h-2 w-2 rounded-full bg-brand animate-pulse" />
-              End‑to‑end product delivery
+            <Reveal className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-background/60 px-3 py-1 text-xs text-muted-foreground backdrop-blur">
+              <span className="inline-flex h-2 w-2 rounded-full bg-brand animate-glow-pulse" />
+              End-to-end product delivery
             </Reveal>
             <Reveal>
-              <h1 className="mt-6 text-4xl md:text-6xl font-extrabold leading-tight tracking-tight">
-                We forge ideas into world‑class software.
+              <h1 className="mt-6 font-heading text-4xl font-bold leading-tight tracking-tighter sm:text-5xl md:text-6xl">
+                We forge ideas into{" "}
+                <span className="bg-gradient-to-r from-brand via-brand2 to-brand bg-[length:200%_200%] animate-gradient-x bg-clip-text text-transparent">
+                  world-class software.
+                </span>
               </h1>
             </Reveal>
             <Reveal delay={0.05}>
-              <p className="mt-5 text-lg md:text-xl text-muted-foreground">
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
                 FastIO partners with companies to design, build and scale
-                complete solutions — SaaS platforms, payroll systems, betting &
-                iGaming, games and high‑performance web.
+                complete solutions — SaaS platforms, payroll systems, betting
+                &amp; iGaming, games and high-performance web.
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <a href="#contact">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link to="/contact" data-testid="hero-cta-start-project">
                   <Button
                     size="lg"
-                    className="bg-gradient-to-r from-brand via-brand2 to-brand bg-[length:160%_160%] text-white shadow-xl shadow-brand/30 hover:shadow-brand/40 transition-all duration-500 hover:scale-[1.02]"
+                    className="bg-gradient-to-r from-brand via-brand2 to-brand bg-[length:160%_160%] text-[#07090E] shadow-xl shadow-brand/25 transition-all duration-500 hover:scale-[1.02] hover:shadow-brand/40"
                   >
                     Start a project
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
-                </a>
-                <a href="#work">
-                  <Button size="lg" variant="outline">
+                </Link>
+                <a href="#work" data-testid="hero-cta-see-work">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-white/15 bg-white/5 backdrop-blur transition-colors duration-200 hover:bg-white/10"
+                  >
                     See our work
                   </Button>
                 </a>
               </div>
             </Reveal>
+            <Reveal delay={0.15}>
+              <dl className="mt-14 grid grid-cols-2 gap-6 sm:max-w-xl sm:grid-cols-4">
+                {heroStats.map((s) => (
+                  <div key={s.v}>
+                    <dt className="sr-only">{s.v}</dt>
+                    <dd className="font-heading text-2xl font-bold text-brand">
+                      {s.k}
+                    </dd>
+                    <dd className="mt-1 text-xs text-muted-foreground">{s.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* MARQUEE */}
-      <section aria-hidden className="py-6">
+      {/* ============ TECH MARQUEE ============ */}
+      <section aria-label="Technologies we work with" className="border-y border-white/5 bg-[#05070B]/60 py-6">
         <Marquee
           items={[
             "LLMs",
@@ -125,355 +156,296 @@ export default function Index() {
         />
       </section>
 
-      {/* SERVICES */}
-      <section
-        id="services"
-        className="container py-16 md:py-24 scroll-mt-24 md:scroll-mt-28"
-      >
-        <div className="max-w-2xl">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Solutions we deliver
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            From strategy to launch to scale — one partner for the whole
-            journey.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              icon: <Layers className="h-6 w-6" />,
-              title: "SaaS Platforms",
-              desc: "Multi-tenant, secure, subscription-ready platforms built to scale.",
-            },
-            {
-              icon: <Wallet className="h-6 w-6" />,
-              title: "Payroll Systems",
-              desc: "Compliant, reliable, and auditable payroll engines and portals.",
-            },
-            {
-              icon: <Gamepad2 className="h-6 w-6" />,
-              title: "Betting & iGaming",
-              desc: "Real-time odds, KYC, payments, risk and compliance built‑in.",
-            },
-            {
-              icon: <Rocket className="h-6 w-6" />,
-              title: "Games",
-              desc: "Engaging mobile and web games with analytics and live ops.",
-            },
-            {
-              icon: <Cpu className="h-6 w-6" />,
-              title: "AI Integrations",
-              desc: "Chatbots, copilots, RAG, embeddings and vector search wired to your data.",
-            },
-            {
-              icon: <Database className="h-6 w-6" />,
-              title: "Data & MLOps",
-              desc: "ETL/ELT pipelines, model serving, monitoring and CI/CD for ML.",
-            },
-            {
-              icon: <Globe2 className="h-6 w-6" />,
-              title: "Web Experiences",
-              desc: "High‑performance websites that convert — from landing to CMS.",
-            },
-            {
-              icon: <Cloud className="h-6 w-6" />,
-              title: "Cloud & DevOps",
-              desc: "CI/CD, observability, autoscaling and cost‑aware architectures.",
-            },
-          ].map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.05}>
-              <div className="group rounded-xl border bg-card/90 p-6 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand/20">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-brand/15 to-brand2/15 text-brand">
-                  {s.icon}
-                </div>
-                <h3 className="mt-4 text-xl font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
-              </div>
-            </Reveal>
-          ))}
+      {/* ============ SERVICES — clickable tilt cards ============ */}
+      <section id="services" className="relative scroll-mt-24 py-16 md:scroll-mt-28 md:py-24">
+        <Orbs className="opacity-50" />
+        <div className="container relative">
+          <div className="max-w-2xl">
+            <p className="overline-tech">01 — Solutions</p>
+            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tighter md:text-4xl">
+              Solutions we deliver
+            </h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              From strategy to launch to scale — one partner for the whole
+              journey. Pick a practice to see how we execute it.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((s, i) => (
+              <Reveal key={s.slug} delay={(i % 3) * 0.05}>
+                <TiltCard className="h-full">
+                  <Link
+                    to={`/services/${s.slug}`}
+                    data-testid={`service-card-${s.slug}`}
+                    className="group flex h-full flex-col rounded-2xl border border-white/10 bg-card/70 p-6 backdrop-blur-xl transition-[border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_60px_-20px_rgba(0,240,255,0.25)]"
+                  >
+                    <div className="flex items-start justify-between">
+                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand/15 to-brand2/15 text-brand [transform:translateZ(28px)]">
+                        <s.icon className="h-5 w-5" />
+                      </div>
+                      <span className="font-mono text-xs text-muted-foreground/50">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 font-heading text-xl font-semibold [transform:translateZ(24px)]">
+                      {s.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground [transform:translateZ(16px)]">
+                      {s.tagline}
+                    </p>
+                    <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand">
+                      Explore service
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                </TiltCard>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* AI & DATA */}
+      {/* ============ AI & DATA — layered glass ============ */}
       <section
         id="ai"
-        className="bg-muted/40 py-16 md:py-24 scroll-mt-24 md:scroll-mt-28"
+        className="relative scroll-mt-24 overflow-hidden border-y border-white/5 bg-[#05070B]/60 py-16 md:scroll-mt-28 md:py-24"
       >
-        <div className="container grid gap-10 md:grid-cols-2 items-center">
+        <div className="container relative grid items-center gap-10 md:grid-cols-2">
           <Reveal>
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-                AI‑first solutions
+              <p className="overline-tech">02 — AI &amp; Data</p>
+              <h2 className="mt-3 font-heading text-3xl font-bold tracking-tighter md:text-4xl">
+                AI-first solutions
               </h2>
-              <p className="mt-3 text-muted-foreground">
+              <p className="mt-3 leading-relaxed text-muted-foreground">
                 We bring AI to your products responsibly: from discovery to
                 model ops to secure integrations.
               </p>
               <ul className="mt-6 grid gap-3 text-sm">
-                <li className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand" /> RAG
-                  search over your docs, data lakes and APIs
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand" />{" "}
-                  Copilots and chatbots with guardrails and analytics
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand" /> ETL/ELT
-                  with Airflow/Kafka, dbt transformations
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand" /> MLOps:
-                  model serving, monitoring and drift alerts
-                </li>
+                {[
+                  "RAG search over your docs, data lakes and APIs",
+                  "Copilots and chatbots with guardrails and analytics",
+                  "ETL/ELT with Airflow/Kafka, dbt transformations",
+                  "MLOps: model serving, monitoring and drift alerts",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                    {item}
+                  </li>
+                ))}
               </ul>
+              <div className="mt-8">
+                <Link to="/services/ai" data-testid="ai-section-cta-ai-service">
+                  <Button
+                    variant="outline"
+                    className="border-brand/40 bg-brand/5 text-brand transition-colors duration-200 hover:bg-brand/10"
+                  >
+                    Explore AI Integrations
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
+              </div>
             </div>
           </Reveal>
+
           <Reveal delay={0.1}>
-            <div className="relative rounded-2xl border bg-card/80 p-8 overflow-hidden">
-              <div className="absolute -top-16 -left-16 h-48 w-48 rounded-full bg-gradient-to-br from-brand/30 to-brand2/30 blur-2xl" />
-              <div className="absolute -bottom-16 -right-16 h-56 w-56 rounded-full bg-gradient-to-br from-brand2/30 to-brand/30 blur-2xl" />
-              <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-lg border p-4">
-                  <div className="text-xs text-muted-foreground">Model</div>
-                  <div className="mt-1 font-semibold">GPT‑4o | Llama‑3</div>
-                </div>
-                <div className="rounded-lg border p-4">
-                  <div className="text-xs text-muted-foreground">Vector DB</div>
-                  <div className="mt-1 font-semibold">Pinecone | pgvector</div>
-                </div>
-                <div className="rounded-lg border p-4">
-                  <div className="text-xs text-muted-foreground">Pipelines</div>
-                  <div className="mt-1 font-semibold">
-                    Airflow • Kafka • dbt
+            <div className="glass-strong relative overflow-hidden rounded-2xl p-8 shadow-[0_40px_80px_-40px_rgba(99,102,241,0.4)]">
+              <div className="absolute -top-16 -left-16 h-48 w-48 rounded-full bg-gradient-to-br from-brand/30 to-brand2/30 blur-3xl" />
+              <div className="absolute -bottom-16 -right-16 h-56 w-56 rounded-full bg-gradient-to-br from-brand2/30 to-brand/30 blur-3xl" />
+              <div className="relative grid grid-cols-2 gap-4">
+                {[
+                  { k: "Model", v: "GPT-4o | Llama-3" },
+                  { k: "Vector DB", v: "Pinecone | pgvector" },
+                  { k: "Pipelines", v: "Airflow • Kafka • dbt" },
+                  { k: "Serving", v: "Kubernetes • Ray" },
+                ].map((c) => (
+                  <div
+                    key={c.k}
+                    className="rounded-lg border border-white/10 bg-background/60 p-4 backdrop-blur transition-colors duration-200 hover:border-brand/30"
+                  >
+                    <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                      {c.k}
+                    </div>
+                    <div className="mt-1 font-heading text-sm font-semibold">
+                      {c.v}
+                    </div>
                   </div>
-                </div>
-                <div className="rounded-lg border p-4">
-                  <div className="text-xs text-muted-foreground">Serving</div>
-                  <div className="mt-1 font-semibold">Kubernetes • Ray</div>
-                </div>
+                ))}
               </div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* PROCESS */}
-      <section
-        id="process"
-        className="bg-muted/40 py-16 md:py-24 scroll-mt-24 md:scroll-mt-28"
-      >
-        <div className="container">
+      {/* ============ PROCESS ============ */}
+      <section id="process" className="relative scroll-mt-24 py-16 md:scroll-mt-28 md:py-24">
+        <Orbs className="opacity-40" />
+        <div className="container relative">
           <div className="max-w-2xl">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+            <p className="overline-tech">03 — Process</p>
+            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tighter md:text-4xl">
               How we deliver
             </h2>
-            <p className="mt-3 text-muted-foreground">
-              A proven, low‑risk path from idea to shipped product.
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              A proven, low-risk path from idea to shipped product.
             </p>
           </div>
           <ol className="mt-10 grid gap-6 md:grid-cols-5">
-            {[
-              {
-                title: "Discover",
-                desc: "Business goals, constraints, and success metrics.",
-                icon: <LineChart className="h-5 w-5" />,
-              },
-              {
-                title: "Design",
-                desc: "UX, UI, architecture and delivery plan.",
-                icon: <Cog className="h-5 w-5" />,
-              },
-              {
-                title: "Build",
-                desc: "Agile development with quality at every step.",
-                icon: <Rocket className="h-5 w-5" />,
-              },
-              {
-                title: "Launch",
-                desc: "CI/CD, reliability, observability and scale.",
-                icon: <Globe2 className="h-5 w-5" />,
-              },
-              {
-                title: "Evolve",
-                desc: "Roadmap execution and continuous improvement.",
-                icon: <ArrowRight className="h-5 w-5" />,
-              },
-            ].map((step, i) => (
-              <li
-                key={step.title}
-                className="relative rounded-xl border bg-card p-5 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/20"
-              >
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-brand/20 to-brand2/20 text-brand font-semibold">
-                    {i + 1}
-                  </span>
-                  {step.icon}
-                  <span>{step.title}</span>
-                </div>
-                <p className="mt-3 text-sm">{step.desc}</p>
-              </li>
+            {processSteps.map((step, i) => (
+              <Reveal key={step.title} delay={i * 0.06}>
+                <li className="group h-full rounded-xl border border-white/10 bg-card/70 p-5 backdrop-blur-xl transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_20px_50px_-20px_rgba(0,240,255,0.2)]">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-brand/20 to-brand2/20 font-mono text-xs font-semibold text-brand">
+                      {i + 1}
+                    </span>
+                    <step.icon className="h-4 w-4 text-brand/70" />
+                    <span className="font-heading font-semibold text-foreground">
+                      {step.title}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {step.desc}
+                  </p>
+                </li>
+              </Reveal>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* WORK */}
+      {/* ============ WORK — clickable case studies ============ */}
       <section
         id="work"
-        className="container py-16 md:py-24 scroll-mt-24 md:scroll-mt-28"
+        className="relative scroll-mt-24 border-y border-white/5 bg-[#05070B]/60 py-16 md:scroll-mt-28 md:py-24"
       >
-        <div className="max-w-2xl">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Selected work
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            Outcomes over outputs. A few examples of what we ship.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {[
-            {
-              title: "Fintech payroll suite",
-              desc: "From zero to compliant payroll across 4 countries in 6 months.",
-              accent: "from-brand to-brand2",
-            },
-            {
-              title: "SaaS analytics platform",
-              desc: "Real‑time dashboards and billing for 50k+ daily users.",
-              accent: "from-brand2 to-brand",
-            },
-            {
-              title: "iGaming engine",
-              desc: "Modular betting engine with risk controls and KYC.",
-              accent: "from-brand to-brand2",
-            },
-          ].map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.05}>
-              <div className="group relative overflow-hidden rounded-xl border bg-card p-6 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand/20">
-                <div
-                  className={`absolute inset-0 -z-10 opacity-30 bg-gradient-to-br ${p.accent}`}
-                />
-                <h3 className="text-lg font-semibold">{p.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{p.desc}</p>
-                <div className="mt-6 inline-flex items-center text-sm font-medium text-foreground">
-                  Case study
-                  <ArrowRight className="ml-1 h-4 w-4" />
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* ABOUT */}
-      <section
-        id="about"
-        className="bg-muted/40 py-16 md:py-24 scroll-mt-24 md:scroll-mt-28"
-      >
-        <div className="container grid gap-10 md:grid-cols-2 items-center">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-              Your product team, on demand
+        <div className="container relative">
+          <div className="max-w-2xl">
+            <p className="overline-tech">04 — Selected work</p>
+            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tighter md:text-4xl">
+              Outcomes over outputs
             </h2>
-            <p className="mt-3 text-muted-foreground">
-              We are engineers, designers and product leaders who have shipped
-              at scale. We integrate with your team or deliver independently,
-              always owning the outcome.
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              A few examples of what we ship. Open a case study for the full
+              breakdown.
             </p>
-            <ul className="mt-6 grid gap-3 text-sm">
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand" />{" "}
-                Full‑stack engineering
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Product &
-                UX design
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand" /> DevOps &
-                SRE
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand" />{" "}
-                Compliance & security
-              </li>
-            </ul>
           </div>
-          <div className="rounded-2xl border bg-card p-8 transition-all hover:shadow-2xl hover:shadow-brand/20">
-            <div className="grid grid-cols-2 gap-6 text-center">
-              {[
-                { k: "+50", v: "Products shipped" },
-                { k: "24/7", v: "Support & ops" },
-                { k: "6 mos", v: "Avg time‑to‑market" },
-                { k: "+99.9%", v: "Uptime targets" },
-              ].map((s) => (
-                <div key={s.k} className="rounded-xl border p-6">
-                  <div className="text-2xl font-bold bg-gradient-to-r from-brand to-brand2 bg-clip-text text-transparent">
-                    {s.k}
-                  </div>
-                  <div className="mt-1 text-xs text-muted-foreground">
-                    {s.v}
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {caseStudies.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 0.06}>
+                <TiltCard className="h-full" maxTilt={7}>
+                  <Link
+                    to={`/work/${p.slug}`}
+                    data-testid={`work-card-${p.slug}`}
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-card/80 backdrop-blur-xl transition-[border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_60px_-20px_rgba(99,102,241,0.35)]"
+                  >
+                    <div className="relative h-40 overflow-hidden">
+                      <img
+                        src={p.image}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0D111A] via-transparent to-transparent" />
+                      <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-[#07090E]/70 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-brand backdrop-blur">
+                        {p.client}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-6">
+                      <h3 className="font-heading text-lg font-semibold [transform:translateZ(20px)]">
+                        {p.title}
+                      </h3>
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                        {p.summary}
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {p.stats.slice(0, 2).map((s) => (
+                          <span
+                            key={s.label}
+                            className="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-mono text-[11px] text-muted-foreground"
+                          >
+                            {s.value} {s.label.toLowerCase()}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand">
+                        Read case study
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </Link>
+                </TiltCard>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CONTACT */}
-      <section
-        id="contact"
-        className="container py-16 md:py-24 scroll-mt-24 md:scroll-mt-28"
-      >
-        <div className="max-w-2xl">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Tell us about your project
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            We typically reply within a business day.
-          </p>
+      {/* ============ ABOUT ============ */}
+      <section id="about" className="relative scroll-mt-24 py-16 md:scroll-mt-28 md:py-24">
+        <div className="container relative grid items-center gap-10 md:grid-cols-2">
+          <Reveal>
+            <div>
+              <p className="overline-tech">05 — About</p>
+              <h2 className="mt-3 font-heading text-3xl font-bold tracking-tighter md:text-4xl">
+                Your product team, on demand
+              </h2>
+              <p className="mt-3 leading-relaxed text-muted-foreground">
+                We are engineers, designers and product leaders who have
+                shipped at scale. We integrate with your team or deliver
+                independently, always owning the outcome.
+              </p>
+              <ul className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
+                {[
+                  "Full-stack engineering",
+                  "Product & UX design",
+                  "DevOps & SRE",
+                  "Compliance & security",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="glass-strong rounded-2xl p-8 shadow-[0_40px_80px_-40px_rgba(0,240,255,0.3)] transition-shadow duration-300">
+              <div className="grid grid-cols-2 gap-6 text-center">
+                {heroStats.map((s) => (
+                  <div
+                    key={s.v}
+                    className="rounded-xl border border-white/10 bg-background/60 p-6 transition-colors duration-200 hover:border-brand/30"
+                  >
+                    <div className="bg-gradient-to-r from-brand to-brand2 bg-clip-text font-heading text-2xl font-bold text-transparent">
+                      {s.k}
+                    </div>
+                    <div className="mt-1 text-xs text-muted-foreground">
+                      {s.v}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
         </div>
+      </section>
 
-        <div className="mt-8 rounded-2xl bg-gradient-to-r from-brand/30 via-transparent to-brand2/30 p-[1px]">
-          <form onSubmit={onSubmit} className="rounded-2xl bg-card/90 p-6 md:p-8 grid gap-6 md:grid-cols-2">
-            <div className="grid gap-2">
-              <label className="text-sm" htmlFor="name">Name</label>
-              <div className="relative">
-                <input required id="name" name="name" className="h-11 w-full rounded-md border bg-background pl-9 pr-3 focus:outline-none focus:ring-2 focus:ring-ring" />
-                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/70">👤</span>
-              </div>
-            </div>
-            <div className="grid gap-2">
-              <label className="text-sm" htmlFor="email">Work email</label>
-              <div className="relative">
-                <input required id="email" name="email" type="email" className="h-11 w-full rounded-md border bg-background pl-9 pr-3 focus:outline-none focus:ring-2 focus:ring-ring" />
-                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/70">✉️</span>
-              </div>
-            </div>
-            <div className="grid gap-2 md:col-span-2">
-              <label className="text-sm" htmlFor="company">Company</label>
-              <div className="relative">
-                <input id="company" name="company" className="h-11 w-full rounded-md border bg-background pl-9 pr-3 focus:outline-none focus:ring-2 focus:ring-ring" />
-                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/70">🏢</span>
-              </div>
-            </div>
-            <div className="grid gap-2 md:col-span-2">
-              <label className="text-sm" htmlFor="message">What are you building?</label>
-              <div className="relative">
-                <textarea required id="message" name="message" rows={5} className="w-full rounded-md border bg-background pl-9 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-ring" />
-                <span className="pointer-events-none absolute left-3 top-3 text-muted-foreground/70">💬</span>
-              </div>
-            </div>
-            <div className="md:col-span-2 flex flex-col sm:flex-row gap-3 items-start sm:items-center">
-              <Button disabled={submitting} type="submit" className="bg-gradient-to-r from-brand via-brand2 to-brand bg-[length:200%_200%] animate-gradient-x text-white shadow-lg shadow-brand/30">
-                {submitting ? "Sending..." : "Send message"}
-              </Button>
-              <a className="text-sm text-muted-foreground underline" href="mailto:singhalabhay19@gmail.com">or email us directly</a>
-            </div>
-          </form>
+      {/* ============ CONTACT ============ */}
+      <section id="contact" className="relative scroll-mt-24 py-16 md:scroll-mt-28 md:py-24">
+        <Orbs className="opacity-60" />
+        <div className="container relative">
+          <div className="max-w-2xl">
+            <p className="overline-tech">06 — Contact</p>
+            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tighter md:text-4xl">
+              Tell us about your project
+            </h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              We typically reply within a business day.
+            </p>
+          </div>
+          <ContactSection />
         </div>
       </section>
     </div>

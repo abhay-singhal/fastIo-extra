@@ -13,6 +13,11 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        heading: ['"Space Grotesk"', "sans-serif"],
+        body: ['"IBM Plex Sans"', "sans-serif"],
+        mono: ['"JetBrains Mono"', "monospace"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -89,6 +94,10 @@ export default {
           "50%": { transform: "translateY(-6px)" },
           "100%": { transform: "translateY(0)" },
         },
+        "float-orb": {
+          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
+          "50%": { transform: "translate3d(30px, -40px, 0) scale(1.06)" },
+        },
         marquee: {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
@@ -96,6 +105,10 @@ export default {
         orbit: { to: { transform: "rotate(360deg)" } },
         spinSlow: { to: { transform: "rotate(360deg)" } },
         dash: { from: { strokeDashoffset: 0 }, to: { strokeDashoffset: 200 } },
+        "glow-pulse": {
+          "0%, 100%": { opacity: "0.55" },
+          "50%": { opacity: "1" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -103,14 +116,16 @@ export default {
         "gradient-x": "gradient-x 14s ease-in-out infinite",
         blob: "blob 10s ease-in-out infinite",
         float: "float 6s ease-in-out infinite",
-        marquee: "marquee 30s linear infinite",
+        "float-orb": "float-orb 18s ease-in-out infinite",
+        marquee: "marquee 45s linear infinite",
         dash: "dash 8s linear infinite",
         orbit: "orbit 20s linear infinite",
         "spin-slow": "spinSlow 12s linear infinite",
+        "glow-pulse": "glow-pulse 5s ease-in-out infinite",
       },
       backgroundImage: {
         "hero-gradient":
-          "radial-gradient(80% 80% at 50% 0%, hsl(var(--brand)/0.35), transparent), radial-gradient(80% 80% at 50% 100%, hsl(var(--brand-2)/0.25), transparent)",
+          "radial-gradient(60% 50% at 50% 0%, hsl(var(--brand-2)/0.12), transparent), radial-gradient(40% 40% at 85% 15%, hsl(var(--brand)/0.07), transparent)",
       },
     },
   },
