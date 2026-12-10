@@ -62,7 +62,7 @@ export function ContactSection({
         <div className="grid gap-2">
           <label className="text-sm" htmlFor="name">Name</label>
           <div className="relative">
-            <input required id="name" name="name" placeholder="Ada Lovelace" data-testid="contact-input-name" className={inputCls} />
+            <input required id="name" name="name" placeholder="Name" data-testid="contact-input-name" className={inputCls} />
             <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
           </div>
         </div>
@@ -70,7 +70,7 @@ export function ContactSection({
         <div className="grid gap-2">
           <label className="text-sm" htmlFor="email">Work email</label>
           <div className="relative">
-            <input required id="email" name="email" type="email" placeholder="ada@company.com" data-testid="contact-input-email" className={inputCls} />
+            <input required id="email" name="email" type="email" placeholder="Email" data-testid="contact-input-email" className={inputCls} />
             <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
           </div>
         </div>
