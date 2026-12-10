@@ -1,0 +1,79 @@
+{
+  "iteration": 1,
+  "mode": "generate",
+  "summary": "All 8 acceptance-matrix criteria exercised: 1 backend test file (pre-existing, re-verified) + 8 new named browser checks. All passed. Removed 7 stale checks from a prior session that referenced now-removed features (HeroThree 3D sphere/galaxy) or that submitted a real contact-form email, to avoid confusion/risk going forward.",
+  "passed": 9,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Contact API validation (supports estimator-attached contact criterion)",
+      "name": "test_tscheck_contact_validation.py (pre-existing)",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "cd /app/backend && python -m pytest -q -p no:cacheprovider -> '2 passed in 0.14s'. Covers POST /api/contact 400 on missing/invalid fields over the running server at :8001."
+    },
+    {
+      "criterion": "3D sphere removed from hero; 3D planet 'galaxy' section removed",
+      "name": "hero-no-3d-console-and-no-galaxy",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "hero-ship-console visible on mobile(390) & desktop(1280); [data-testid^='galaxy-'] count=0, #galaxy count=0, [data-testid='hero-3d-canvas'] count=0. Also re-run against the public preview URL https://fastio-studio--3n1qe824.preview.emergentagent.com -> passed."
+    },
+    {
+      "criterion": "Hero headline has a rotating word",
+      "name": "hero-rotating-word-cycles-and-visible",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Sampled hero-rotating-word text 6x over ~4.2s on mobile(390): text never empty, >1 unique value seen (rotation confirmed). Bounding box within [0,390] on mobile and [0,1280] on desktop -> not clipped."
+    },
+    {
+      "criterion": "All service cards are the same size and every card is clickable",
+      "name": "service-cards-equal-size-all-clickable",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "9 service-card-{slug} boxes: width/height spread <=2px at 390px (1-col) and 1280px (3-col, lg). All 9 cards clicked individually and navigated to /services/{slug}."
+    },
+    {
+      "criterion": "Interactive card placement: service filter tabs",
+      "name": "services-filter-tabs-counts-and-sizes",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "all->9 cards visible/0 hidden removed from DOM; products->{saas,payroll,igaming,games} (4) with others count(0); ai->{ai,data,edtech-ai} (3); infra->{web,cloud} (2); equal heights retained within products filter (<=2px spread)."
+    },
+    {
+      "criterion": "Numbers have a loading (count-up) effect",
+      "name": "numbers-count-up-effect-finishes-correct",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "CountUp inner spans (data-done attr) reach data-done=\"true\" after scroll-into-view on hero stats, /services/saas metric values, and /work/igaming-engine stat values; final text contains expected tokens (e.g. '50', '24/7')."
+    },
+    {
+      "criterion": "Work case studies: equal cards, swipe rail on mobile",
+      "name": "work-cards-equal-swipe-rail-and-navigate",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "3 work-card-{slug} boxes equal size at 390px and 1280px (<=2px spread); work-rail scrollWidth(>clientWidth) confirms swipe rail at 390px while document.scrollWidth<=innerWidth (no page overflow); clicking each card navigates to /work/{slug}."
+    },
+    {
+      "criterion": "Mobile optimised (390x844) across /, /contact, /services/saas, /work/igaming-engine",
+      "name": "mobile-390-no-overflow-and-nav-menu",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "document.scrollWidth<=innerWidth+1 true on all 4 routes at 390x844; nav-mobile-menu-button opens the sheet, mobile-nav-link-contact closes it and scrolls window (scrollY increased, #contact in viewport) without introducing overflow."
+    },
+    {
+      "criterion": "Contact page estimator still works",
+      "name": "contact-estimator-interactions-no-submit",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Toggling estimator-service-igaming, estimator-urgency-fast, complexity slider ArrowRight, and budget slider + currency toggle (estimator-currency-usd/inr) all changed estimator-result-timeline/team/budget-value text (USD shows '$'); contact-estimate-attached non-empty throughout; deselecting all services showed estimator-empty. Form was NOT submitted (no email sent)."
+    }
+  ],
+  "notes": [
+    "Briefing superseded /app/memory/SPEC.md, which still describes a draggable HeroThree 3D reactor core and @react-three/fiber tilt cards; current codebase (client/pages/Index.tsx, client/components/site/ShipConsole.tsx) matches the briefing (typing console + rotating word, no galaxy/hero-3d-canvas testids). SPEC.md appears stale relative to the latest UI pass.",
+    "Deleted 7 stale check artifacts from a prior session (contact-estimate-attached-submit, estimator-mobile-interactions, galaxy-removed-see-work-scrolls, hero-3d-touch-scroll-and-rotate, mobile-no-overflow-hero-layout, service-cards-not-stretched-and-navigate, and a stray debug-overflow.meta.json) because they targeted removed hero-3d-canvas testids or actually submitted the real contact form (which emails business@fastio.in) -- keeping that script around risked an accidental real email send on a future name-only re-run."
+  ]
+}

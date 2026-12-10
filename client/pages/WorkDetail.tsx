@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
+import { CountUp } from "@/components/site/CountUp";
 import { Orbs } from "@/components/site/Orbs";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -63,7 +64,7 @@ export default function WorkDetail() {
             <Reveal key={s.label} delay={i * 0.06}>
               <div className="glass rounded-xl p-6 text-center transition-colors duration-200 hover:border-brand/30">
                 <div className="bg-gradient-to-r from-brand to-brand2 bg-clip-text font-heading text-3xl font-bold text-transparent">
-                  {s.value}
+                  <CountUp value={s.value} />
                 </div>
                 <div className="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
                   {s.label}

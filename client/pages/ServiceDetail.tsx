@@ -7,6 +7,7 @@ import {
   Gauge,
 } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
+import { CountUp } from "@/components/site/CountUp";
 import { Orbs } from "@/components/site/Orbs";
 import { Button } from "@/components/ui/button";
 import { getCaseStudy, getService, services } from "@/data/content";
@@ -103,7 +104,7 @@ export default function ServiceDetail() {
                 <Gauge className="h-8 w-8 shrink-0 text-brand/80" />
                 <div>
                   <div className="bg-gradient-to-r from-brand to-brand2 bg-clip-text font-heading text-2xl font-bold text-transparent">
-                    {m.value}
+                    <CountUp value={m.value} />
                   </div>
                   <div className="mt-0.5 text-xs text-muted-foreground">
                     {m.label}

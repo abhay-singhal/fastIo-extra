@@ -8,7 +8,7 @@ export function SiteFooter() {
   const footerServices = services.slice(0, 5);
 
   return (
-    <footer className="relative mt-24 border-t border-white/10 bg-[#05070B]">
+    <footer className="relative z-10 mt-24 border-t border-white/10 bg-[#05070B]">
       <div className="container grid gap-12 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo />

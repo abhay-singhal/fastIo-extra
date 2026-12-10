@@ -13,6 +13,7 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import { SiteHeader } from "./components/site/Header";
 import { SiteFooter } from "./components/site/Footer";
+import { SpaceBackground } from "./components/three/SpaceBackground";
 
 /**
  * Scrolls to top on route change, or to the `#hash` target
@@ -49,8 +50,9 @@ const App = () => (
     <Sonner />
     <BrowserRouter>
       <ScrollManager />
+      <SpaceBackground />
       <SiteHeader />
-      <main>
+      <main className="relative z-10">
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/services/:slug" element={<ServiceDetail />} />

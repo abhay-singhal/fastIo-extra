@@ -49,7 +49,6 @@ export function TiltCard({ children, className, maxTilt = 9 }: PropsWithChildren
     <div
       style={{ perspective: 1000 }}
       className={cn("h-full", className)}
-      data-testid="tilt-card"
     >
       <motion.div
         ref={ref}
