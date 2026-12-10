@@ -26,6 +26,9 @@ Inputs: service chips (multi-select), complexity slider (MVP/Standard/Enterprise
 Output: the timeline range and team size only (no price), plus a note on whether the budget fits the scope (tight/good/generous). With no service selected, an empty-state message shows instead.
 The estimate is attached to the contact form payload (`estimate`, of type `ProjectEstimate` in shared/api.ts) and is rendered in the business email.
 
+## Source repo
+Base: https://github.com/abhay-singhal/fastIo-extra (main @ 4fa7f85). The redesign was ported onto it, keeping the team's changes: GoDaddy SMTP (smtpout.secureserver.net) in server/routes/contact.ts and in the Vercel function api/contact.ts, "DataBase" in the marquee, and the footer email business@fastio.in. Both contact handlers inline `renderEstimate()`.
+
 ## API
 - `GET /api/ping`
 - `POST /api/contact` {name, email, company?, message, estimate?} → returns 400 when a field is missing or the email is invalid; sends mail with nodemailer (Gmail) to business@fastio.in

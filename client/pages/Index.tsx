@@ -261,7 +261,7 @@ export default function Index() {
 
       {/* ============ TECH MARQUEE ============ */}
       <section aria-label="Technologies we work with" className="border-y border-white/5 bg-[#05070B]/60 py-6">
-        <Marquee items={["LLMs", "RAG", "Vector DBs", "OpenAI", "Azure AI", "Vertex AI", "LangChain", "LlamaIndex", "Airflow", "Kafka", "Spark", "dbt", "Snowflake", "Kubernetes", "MLOps", "ETL Pipelines"]} className="container" />
+        <Marquee items={["LLMs", "RAG", "Vector DBs", "OpenAI", "Azure AI", "Vertex AI", "LangChain", "LlamaIndex", "Airflow", "Kafka", "Spark", "DataBase", "Snowflake", "Kubernetes", "MLOps", "ETL Pipelines"]} className="container" />
       </section>
 
       {/* ============ SERVICES — filterable, uniform cards ============ */}
