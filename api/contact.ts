@@ -28,6 +28,33 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+const esc = (v: unknown) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string,
+  );
+
+/** Renders the optional project-estimator snapshot attached to an enquiry. */
+function renderEstimate(estimate: unknown): string {
+  if (!estimate || typeof estimate !== "object") return "";
+  const e = estimate as Record<string, unknown>;
+  const services = Array.isArray(e.services) ? e.services.map(esc).join(", ") : "";
+  const row = (label: string, value: unknown) =>
+    `<tr><td style="padding:4px 12px 4px 0;color:#64748b;">${label}</td><td style="padding:4px 0;"><strong>${esc(value)}</strong></td></tr>`;
+  return `
+    <div style="margin-top: 16px; padding: 14px; border-radius: 8px; border: 1px solid #c7d2fe; background: #eef2ff;">
+      <p style="margin: 0 0 8px 0; font-weight: 600; color: #4338ca;">Project estimate (from estimator)</p>
+      <table style="font-size: 14px; border-collapse: collapse;">
+        ${row("Services", services)}
+        ${row("Complexity", e.complexity)}
+        ${row("Urgency", e.urgency)}
+        ${row("Budget", `${esc(e.budget)} (${esc(e.currency)})`)}
+        ${row("Timeline", e.timeline)}
+        ${row("Team size", e.team)}
+        ${row("Budget fit", e.budgetFit)}
+      </table>
+    </div>`;
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   // Only allow POST requests
   if (req.method !== "POST") {
@@ -131,7 +158,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   //     error: "Failed to send email. Please email us directly at business@fastio.in"
   //   });
   // }
-  const { name, email, company, message } = req.body ?? {};
+  const { name, email, company, message, estimate } = req.body ?? {};
   
   if (!name || !email || !message) {
     return res
@@ -164,6 +191,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
               <p><strong>Name:</strong> ${name}</p>
               <p><strong>Email:</strong> <a href="mailto:${email}" style="color: #06B6D4;">${email}</a></p>
               <p><strong>Company:</strong> ${company || "Not provided"}</p>
+              ${renderEstimate(estimate)}
               
               <div style="margin-top: 20px;">
                 <p><strong>Message:</strong></p>

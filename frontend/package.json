@@ -1,0 +1,8 @@
+{
+  "name": "fastio-frontend-launcher",
+  "private": true,
+  "description": "Pod launcher so the platform's 'frontend' supervisor program (yarn dev, PORT=3000) serves the FastIO app rooted at /app",
+  "scripts": {
+    "dev": "cd /app && exec pnpm dev"
+  }
+}
