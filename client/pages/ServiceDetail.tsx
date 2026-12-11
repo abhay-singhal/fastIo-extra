@@ -9,6 +9,7 @@ import {
 import { Reveal } from "@/components/site/Reveal";
 import { CountUp } from "@/components/site/CountUp";
 import { Orbs } from "@/components/site/Orbs";
+import { CaseVisual } from "@/components/site/CaseVisual";
 import { Button } from "@/components/ui/button";
 import { getCaseStudy, getService, services } from "@/data/content";
 
@@ -162,12 +163,9 @@ export default function ServiceDetail() {
             >
               <div className="relative grid md:grid-cols-[1fr_1.4fr]">
                 <div className="relative h-48 md:h-auto">
-                  <img
-                    src={related.image}
-                    alt=""
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
+                  <div className="absolute inset-0">
+                    <CaseVisual study={related} width={800} />
+                  </div>
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0D111A]/80 md:bg-gradient-to-r" />
                 </div>
                 <div className="p-6 md:p-8">

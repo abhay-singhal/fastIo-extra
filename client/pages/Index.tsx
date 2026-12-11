@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Calculator, Cog, Globe2, LineChart, Rocket } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Briefcase, Calculator, Cog, Globe2, LineChart, Plus, Rocket, Users, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Reveal";
 import { Marquee } from "@/components/site/Marquee";
@@ -10,6 +10,7 @@ import { Orbs } from "@/components/site/Orbs";
 import { CountUp } from "@/components/site/CountUp";
 import { ShipConsole } from "@/components/site/ShipConsole";
 import { ContactSection } from "@/components/site/ContactSection";
+import { CaseVisual } from "@/components/site/CaseVisual";
 import { caseStudies, services, type Service } from "@/data/content";
 import { cn } from "@/lib/utils";
 
@@ -48,6 +49,66 @@ const processSteps = [
   { title: "Build", desc: "Agile development with quality at every step: code review, automated tests and weekly demos.", icon: Rocket, week: "Sprints" },
   { title: "Launch", desc: "CI/CD, reliability, observability and scale — zero-downtime releases and runbooks for your team.", icon: Globe2, week: "Go-live" },
   { title: "Evolve", desc: "Roadmap execution and continuous improvement, backed by 24/7 support and ops.", icon: ArrowRight, week: "Ongoing" },
+];
+
+const engagementModels = [
+  {
+    icon: Briefcase,
+    title: "Fixed-scope project",
+    best: "Best for a defined product or MVP",
+    desc: "We agree scope, milestones and a delivery date after discovery, then design, build and launch it end to end. You see working software in weekly demos.",
+    points: ["Clear scope and timeline up front", "Weekly demos and progress reports", "Launch, handover and support"],
+  },
+  {
+    icon: Users,
+    title: "Dedicated product team",
+    best: "Best for ongoing products and roadmaps",
+    desc: "A cross-functional FastIO team (engineers, designer, QA and a delivery lead) that works on your roadmap month after month and owns the outcome with you.",
+    points: ["Stable team that learns your domain", "Roadmap planning with your stakeholders", "Scale the team up or down monthly"],
+  },
+  {
+    icon: Wrench,
+    title: "Staff augmentation",
+    best: "Best when your team needs more hands",
+    desc: "Vetted senior engineers join your team, your tools and your stand-ups within days, and work under your technical direction.",
+    points: ["Profiles you interview and choose", "Onboarded in under a week", "Flexible monthly engagements"],
+  },
+];
+
+const industries = [
+  { name: "Education", note: "School ERP, LMS, assessments" },
+  { name: "Fintech & Payroll", note: "Payroll engines, payments, compliance" },
+  { name: "Betting & iGaming", note: "Odds engines, KYC, risk" },
+  { name: "SaaS & B2B", note: "Multi-tenant platforms, billing, analytics" },
+  { name: "Games", note: "Mobile and WebGL, multiplayer, live ops" },
+  { name: "AI-first products", note: "RAG, copilots, agents" },
+];
+
+const faqs = [
+  {
+    q: "What kind of projects do you take on?",
+    a: "End-to-end products and platforms: SaaS, payroll and fintech systems, school ERP and EdTech, betting and iGaming, games, AI integrations, data platforms, websites and cloud infrastructure. We also add senior engineers to existing teams through staff augmentation.",
+  },
+  {
+    q: "How long does a project usually take?",
+    a: "It depends on scope. Most products reach market in around six months, and focused MVPs, websites or AI integrations are faster. Our project estimator gives you an indicative timeline and team size in a minute.",
+  },
+  {
+    q: "How do you price your work?",
+    a: "Fixed-scope projects are quoted after a short discovery phase, so the price is tied to an agreed scope. Dedicated teams and staff augmentation are billed monthly. Tell us your budget range in the estimator and we'll say honestly whether it fits.",
+  },
+  {
+    q: "Can you work alongside our in-house team?",
+    a: "Yes. We regularly join existing teams: working in your repositories, your tools and your rituals, or taking ownership of a separate part of the product. With staff augmentation our engineers work under your technical lead.",
+  },
+  {
+    q: "What happens after launch?",
+    a: "We stay on. Support and operations run 24/7, with monitoring, incident response and a roadmap for what comes next. Or we hand over with documentation and runbooks if your team takes it from there.",
+  },
+  {
+    q: "Will you sign an NDA before we share details?",
+    a: "Yes. Send us a note at the contact form or by email and we'll sign your NDA, or send ours, before the first detailed conversation.",
+  },
 ];
 
 const sectionHead = "mt-3 font-heading text-[1.75rem] font-bold leading-tight tracking-tighter sm:text-3xl md:text-5xl";
@@ -339,12 +400,47 @@ export default function Index() {
         </div>
       </section>
 
+      {/* ============ ENGAGEMENT MODELS ============ */}
+      <section id="engage" className="relative scroll-mt-24 border-t border-white/5 py-16 md:scroll-mt-28 md:py-24">
+        <div className="container relative">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="overline-tech">04 — Ways to work</p>
+              <h2 className={sectionHead}>Pick how we work together</h2>
+            </div>
+            <p className="max-w-sm leading-relaxed text-muted-foreground">Three engagement models, one standard of engineering. Start with one and switch as your needs change.</p>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
+            {engagementModels.map((m, i) => (
+              <Reveal key={m.title} delay={i * 0.06} className="h-full">
+                <div data-testid={`engagement-${i}`} className="glass flex h-full flex-col rounded-2xl p-6 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-brand/30">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand/15 to-brand2/15 text-brand">
+                    <m.icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-5 font-heading text-xl font-semibold">{m.title}</h3>
+                  <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.15em] text-brand/80">{m.best}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{m.desc}</p>
+                  <ul className="mt-5 grid gap-2 text-sm">
+                    {m.points.map((pt) => (
+                      <li key={pt} className="flex items-center gap-2">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ============ WORK — equal cards, swipe rail on mobile ============ */}
       <section id="work" className="relative scroll-mt-24 border-y border-white/5 bg-[#05070B]/60 py-16 md:scroll-mt-28 md:py-24">
         <div className="container relative">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="overline-tech">04 — Selected work</p>
+              <p className="overline-tech">05 — Selected work</p>
               <h2 className={sectionHead}>Outcomes over outputs</h2>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground lg:hidden">Swipe →</p>
@@ -359,9 +455,9 @@ export default function Index() {
                     className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-card/80 backdrop-blur-xl transition-[border-color,box-shadow] duration-300 hover:border-brand/40 hover:shadow-[0_24px_60px_-20px_rgba(99,102,241,0.4)]"
                   >
                     <div className="relative h-44 overflow-hidden sm:h-48">
-                      <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                      <CaseVisual study={p} width={640} imgClassName="transition-transform duration-700 group-hover:scale-105" />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0D111A] via-[#0D111A]/30 to-transparent" />
-                      <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-[#07090E]/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-brand backdrop-blur">{p.client}</span>
+                      <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-[#07090E]/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-brand backdrop-blur">{p.industry}</span>
                       <ArrowUpRight className="absolute right-4 top-4 h-5 w-5 text-foreground/70 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" />
                     </div>
                     <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -391,7 +487,7 @@ export default function Index() {
         <div className="container relative grid items-center gap-10 md:grid-cols-2">
           <Reveal>
             <div>
-              <p className="overline-tech">05 — About</p>
+              <p className="overline-tech">06 — About</p>
               <h2 className={sectionHead}>Your product team, on demand</h2>
               <p className="mt-3 leading-relaxed text-muted-foreground">We are engineers, designers and product leaders who have shipped at scale. We integrate with your team or deliver independently, always owning the outcome.</p>
               <ul className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
@@ -417,6 +513,41 @@ export default function Index() {
             </div>
           </Reveal>
         </div>
+        <div className="container relative mt-14">
+          <Reveal>
+            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Industries we build for</h3>
+            <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+              {industries.map((ind) => (
+                <li key={ind.name} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors duration-200 hover:border-brand/30">
+                  <p className="font-heading text-sm font-semibold">{ind.name}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{ind.note}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ============ FAQ ============ */}
+      <section id="faq" className="relative scroll-mt-24 border-t border-white/5 bg-[#05070B]/60 py-16 md:scroll-mt-28 md:py-24">
+        <div className="container grid gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-16">
+          <div className="md:sticky md:top-28 md:self-start">
+            <p className="overline-tech">07 — FAQ</p>
+            <h2 className={sectionHead}>Questions we hear often</h2>
+            <p className="mt-3 max-w-sm leading-relaxed text-muted-foreground">Something else on your mind? Ask us directly and we&apos;ll reply within a business day.</p>
+          </div>
+          <div className="grid gap-3">
+            {faqs.map((f) => (
+              <details key={f.q} className="group glass rounded-2xl p-5 transition-colors duration-200 open:border-brand/30 sm:p-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-semibold sm:text-lg [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <Plus className="h-5 w-5 shrink-0 text-brand transition-transform duration-300 group-open:rotate-45" />
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* ============ CONTACT ============ */}
@@ -425,7 +556,7 @@ export default function Index() {
         <div className="container relative">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="overline-tech">06 — Contact</p>
+              <p className="overline-tech">08 — Contact</p>
               <h2 className={sectionHead}>Tell us about your project</h2>
               <p className="mt-3 leading-relaxed text-muted-foreground">We typically reply within a business day.</p>
             </div>

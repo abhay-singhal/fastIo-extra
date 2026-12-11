@@ -1,19 +1,20 @@
 import "./global.css";
 
-import { Toaster } from "@/components/ui/toaster";
 import { createRoot } from "react-dom/client";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "@/components/ui/sonner";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import Index from "./pages/Index";
-import ServiceDetail from "./pages/ServiceDetail";
-import WorkDetail from "./pages/WorkDetail";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
 import { SiteHeader } from "./components/site/Header";
 import { SiteFooter } from "./components/site/Footer";
-import { SpaceBackground } from "./components/three/SpaceBackground";
+import { StarField } from "./components/site/StarField";
+import { usePageMeta } from "./lib/seo";
+
+// Home ships in the main bundle; every other page loads on demand.
+const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
+const WorkDetail = lazy(() => import("./pages/WorkDetail"));
+const Contact = lazy(() => import("./pages/Contact"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 /**
  * Scrolls to top on route change, or to the `#hash` target
@@ -41,18 +42,19 @@ function ScrollManager() {
     window.scrollTo({ top: 0 });
   }, [pathname, hash]);
 
+  usePageMeta(pathname);
   return null;
 }
 
 const App = () => (
-  <TooltipProvider>
+  <>
     <Toaster />
-    <Sonner />
     <BrowserRouter>
       <ScrollManager />
-      <SpaceBackground />
+      <StarField />
       <SiteHeader />
       <main className="relative z-10">
+        <Suspense fallback={<div className="min-h-[70vh]" />}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/services/:slug" element={<ServiceDetail />} />
@@ -61,10 +63,11 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </main>
       <SiteFooter />
     </BrowserRouter>
-  </TooltipProvider>
+  </>
 );
 
 createRoot(document.getElementById("root")!).render(<App />);
